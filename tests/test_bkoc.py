@@ -68,6 +68,23 @@ class BuildTests(unittest.TestCase):
         end = PROVINCE_TABLE + PROVINCE_RECORD * PROVINCE_COUNT
         self.assertEqual(out[PROVINCE_TABLE:end], self.original[PROVINCE_TABLE:end])
 
+    def test_gentle_keeps_heroes_recognizable(self):
+        out, log = self.make(gentle=6, new_generals=0)
+        rom, orig = Rom(out, check_md5=False), Rom(self.original)
+        self.assertIn("stats=gentle+-6", log[1])
+        for i in range(2, 255):
+            a, b = orig.stats(i), rom.stats(i)
+            for k in range(3):
+                self.assertLessEqual(abs(a[k] - b[k]), 6, (i, k))
+            self.assertEqual(sum(a[:3]), sum(b[:3]), i)
+            self.assertLessEqual(abs(a[3] - b[3]), 1, i)
+            self.assertGreaterEqual(rom.stats(i)[3], 1)
+        self.assertEqual(rom.stats(1), orig.stats(1))
+        self.assertEqual(self.make(5, gentle=6)[0], self.make(5, gentle=6)[0])
+
+    def test_default_build_unchanged_by_gentle_option(self):
+        self.assertEqual(self.make(1101)[0], self.make(1101, gentle=0)[0])
+
     def test_rejects_wrong_rom(self):
         with self.assertRaises(RomError):
             Rom(self.original[:-1] + b"\0")

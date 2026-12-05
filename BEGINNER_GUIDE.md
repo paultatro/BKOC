@@ -22,6 +22,16 @@ A ready-made shuffled ROM (seed 1101) is in your Google Drive Mesen folder as
 6. **Open `my_game.nes` in Mesen.** The file `my_game.spoiler.txt` tells you what changed.
    Don't read it if you want surprises.
 
+### If the shuffle feels too disorienting
+
+Add `--gentle` to keep every hero close to their original stats (a few points moved around,
+same total), so the hero list stays in its usual strongest-first order. Add `--new-generals 0`
+too if you want no new names:
+
+```
+python bkoc_shuffle.py "Bandit Kings of Ancient China (U).nes" familiar.nes --seed 42 --gentle --new-generals 0
+```
+
 ## If something goes wrong
 
 - **"ROM is not the canonical … dump"**: your ROM is a different or already-modified copy.

@@ -3,7 +3,7 @@
 Only stat bytes 4-7 and the nickname field are written; ID/flag bytes 0-3 are never touched.
 """
 import random
-from .tables import Rom, GAO_QIU, LAST_SLOT
+from .tables import Rom, GAO_QIU, LAST_SLOT, STAT_LIMITS
 
 # Slot 1 (Tattooed Priest) is the only character with stat byte 7 = 0, which may be a marker.
 PINNED = {1}
@@ -35,6 +35,28 @@ def shuffle_stats(rom: Rom, rng: random.Random, tier_size: int = 16, chaos: bool
         rng.shuffle(blocks)
         for i, b in zip(group, blocks):
             rom.set_stats(i, b)
+
+
+def nudge_stats(rom: Rom, rng: random.Random, spread: int = 6):
+    """Keep every character's own stats, shifting up to `spread` points between bytes 4-6.
+
+    The shift is zero-sum, so each hero's stat total stays the same. Familiar heroes keep their
+    strengths and weaknesses, and the strongest-first pecking order doesn't move. Byte 7
+    (range 0-50) moves by at most 1 and never drops to 0.
+    """
+    if not 1 <= spread <= 20:
+        raise ValueError("--gentle spread must be 1-20")
+    for i in SHUFFLABLE:
+        s = list(rom.stats(i))
+        for _ in range(50):
+            d0, d1 = rng.randint(-spread, spread), rng.randint(-spread, spread)
+            d = (d0, d1, -(d0 + d1))
+            new = [v + dv for v, dv in zip(s[:3], d)]
+            if abs(d[2]) <= spread and all(0 <= v <= hi for v, hi in zip(new, STAT_LIMITS)):
+                s[:3] = new
+                break
+        s[3] = min(STAT_LIMITS[3], max(1, s[3] + rng.randint(-1, 1)))
+        rom.set_stats(i, tuple(s))
 
 
 def new_general_slots(rom: Rom, n: int):

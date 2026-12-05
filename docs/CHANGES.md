@@ -40,11 +40,24 @@ Target ROM: *Bandit Kings of Ancient China (U)*, 393,232 bytes, MD5
   blocks is unchanged, so total power in the game stays the same.
   - Gao Qiu (0), Tattooed Priest (1) and Lan (255) are pinned. Slot 1 is the only character
     whose byte 7 is 0, which may be a marker.
+- **Gentle stats (`--gentle [N]`):** replaces the tier shuffle. Each hero keeps their own block;
+  up to N points (default 6) move between bytes 4–6, which keeps their sum unchanged, and byte 7
+  moves by at most 1 (never to 0). The strongest-first ranking barely moves (seed 1101, no new
+  generals: average 1 place, at most 8). Builds without `--gentle` are byte-identical to before.
 - **New generals:** the N weakest slots from the non-Star ID space are renamed. A slot is skipped
   if its nickname appears anywhere else in the ROM or it is a named story figure (Golden Lotus).
   Each new general gets stats sampled from mid-table characters (ranks 30–150).
 - **Gao Qiu:** sets his byte 4 to 76 (classic), 95 (stronger) or 55 (weaker). It's his only
   non-zero stat, but its in-game effect is unconfirmed, so this is experimental.
+
+## Known quirk: name and portrait from different heroes
+
+Player report, seed 1101, scenario start: the province screen showed "Ruler: Leopard Headed" with
+Tai Mountain's portrait, and the message line named Tai Mountain. Neither hero is renamed, and a
+byte comparison with the original shows every change is in stat or nickname bytes (4–23), so no
+portrait or ID data moved. One possibility is that the game picks a province's leader or portrait from the
+stats, and the shuffle changed who qualifies. With `--gentle`, each hero keeps their profile,
+so this should be much rarer. It's unconfirmed until the same screen is checked in the original ROM.
 
 ## Checklist to run in Mesen
 

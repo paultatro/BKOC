@@ -16,6 +16,7 @@ New to this? Read [BEGINNER_GUIDE.md](BEGINNER_GUIDE.md).
 |---|---|---|
 | Nickname fixes | always | "She-devil" → "Jade Amazon", duplicate "Winged Tiger" fixed, three translation fixes |
 | Stat shuffle | on | Swaps whole stat blocks between characters of similar power (tiers of 16) |
+| Gentle stats | `--gentle` | Each hero keeps their own stats, with up to 6 points moved between them (their total stays the same). Heroes stay recognizable and the strongest-first order holds |
 | Chaos stat shuffle | `--chaos` | Swaps stat blocks across everyone, so any character can be a powerhouse |
 | New generals | 8 | Replaces the weakest non-story filler characters with new named generals that have mid-level stats |
 | Gao Qiu power | `classic` | `--gaoqiu stronger` / `weaker` (experimental: the effect hasn't been confirmed in-game) |
@@ -31,6 +32,7 @@ Requires Python 3.8+ (standard library only) and the canonical ROM
 ```bash
 python3 bkoc_shuffle.py "Bandit Kings of Ancient China (U).nes" my_game.nes --seed 1101
 python3 bkoc_shuffle.py rom.nes chaos.nes --chaos --new-generals 20 --gaoqiu stronger
+python3 bkoc_shuffle.py rom.nes familiar.nes --seed 1101 --gentle --new-generals 0
 python3 bkoc_shuffle.py rom.nes fixes_only.nes --no-stats --new-generals 0
 ```
 

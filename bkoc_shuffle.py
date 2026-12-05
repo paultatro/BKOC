@@ -18,6 +18,9 @@ def main():
     p.add_argument("--no-stats", action="store_true", help="don't shuffle character stats")
     p.add_argument("--chaos", action="store_true",
                    help="shuffle stats across everyone instead of within power tiers")
+    p.add_argument("--gentle", type=int, nargs="?", const=6, default=0, metavar="N",
+                   help="keep each hero's own stats, nudged by at most N points (default 6); "
+                        "heroes stay recognizable and the hero list keeps its strongest-first order")
     p.add_argument("--tier-size", type=int, default=16,
                    help="characters per power tier for the stat shuffle (default 16)")
     p.add_argument("--new-generals", type=int, default=8, help="new generals to add (0-20, default 8)")
@@ -25,11 +28,14 @@ def main():
                    help="Gao Qiu's power preset (experimental, default classic)")
     a = p.parse_args()
 
+    if a.gentle and a.chaos:
+        p.error("--gentle and --chaos can't be combined")
     seed = a.seed if a.seed is not None else int.from_bytes(os.urandom(4), "big")
     try:
         rom = Rom.load(a.input)
         log = build(rom, seed, stats=not a.no_stats, chaos=a.chaos, tier_size=a.tier_size,
-                    new_generals=a.new_generals, gaoqiu=a.gaoqiu)
+                    new_generals=a.new_generals, gaoqiu=a.gaoqiu,
+                    gentle=a.gentle)
     except (RomError, ValueError, OSError) as e:
         sys.exit(f"error: {e}")
 
