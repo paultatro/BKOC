@@ -85,6 +85,20 @@ class BuildTests(unittest.TestCase):
     def test_default_build_unchanged_by_gentle_option(self):
         self.assertEqual(self.make(1101)[0], self.make(1101, gentle=0)[0])
 
+    def test_new_generals_off_by_default_and_spare_likely_stars(self):
+        from bkoc.shuffle import LIKELY_STARS
+        out, _ = self.make()
+        orig = Rom(self.original)
+        rom = Rom(out, check_md5=False)
+        renamed = [i for i in range(CHAR_COUNT) if orig.name(i) != rom.name(i)]
+        self.assertEqual(sorted(renamed), [91, 112, 177, 194, 216])  # the five name fixes only
+        out, log = self.make(new_generals=20)
+        rom = Rom(out, check_md5=False)
+        for i in range(CHAR_COUNT):
+            if orig.name(i) in LIKELY_STARS:
+                self.assertIn(rom.name(i), LIKELY_STARS | {orig.name(i)}, i)
+        self.assertIn("Little Li Guang", rom.names())
+
     def test_rejects_wrong_rom(self):
         with self.assertRaises(RomError):
             Rom(self.original[:-1] + b"\0")

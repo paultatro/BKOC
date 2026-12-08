@@ -8,7 +8,9 @@ Target ROM: *Bandit Kings of Ancient China (U)*, 393,232 bytes, MD5
 ### Character table — the only region the tool writes
 - File offset `0x03600C`: 256 slots × 24 bytes.
 - Bytes 0–3 are ID/flag bytes and are **never written**. Slot 0 (Gao Qiu) is `ff ff ff ff`.
-  108-Star heroes have byte 1 = `00`; other characters have its high bit set.
+  Byte 1 is `00` for 95 characters and has its high bit set for the rest. It does **not** mark
+  the 108 Stars: Little Li Guang, God of War, Beautiful Beard and other Stars have the high bit set.
+  (Earlier versions of this doc said it did.)
 - Bytes 4–7 are stats. Bytes 4–6 range 0–100 and byte 7 ranges 0–50 across all 256 slots.
   Which stat is which hasn't been confirmed in-game, so the shuffle moves all four bytes as one
   block and never needs to know.
@@ -43,8 +45,12 @@ Target ROM: *Bandit Kings of Ancient China (U)*, 393,232 bytes, MD5
 - **Gentle stats (`--gentle [N]`):** replaces the tier shuffle. Each hero keeps their own block;
   up to N points (default 6) move between bytes 4–6, which keeps their sum unchanged, and byte 7
   moves by at most 1 (never to 0). The strongest-first ranking barely moves (seed 1101, no new
-  generals: average 1 place, at most 8). Builds without `--gentle` are byte-identical to before.
-- **New generals:** the N weakest slots from the non-Star ID space are renamed. A slot is skipped
+  generals: average 1 place, at most 8).
+- **New generals (off by default since this version; was 8):** the N weakest slots with byte 1
+  high bit set are renamed, skipping every name in `LIKELY_STARS` in `bkoc/shuffle.py`. That
+  list is matched by hand from the novel's nicknames and may be incomplete, so a Star could still
+  be replaced. Earlier builds relied on byte 1 alone; seed 1101 with 8 new generals replaced
+  Carefree Rat and Gold Eye Tiger, which may be Stars (Bai Sheng and Yan Shun). A slot is also skipped
   if its nickname appears anywhere else in the ROM or it is a named story figure (Golden Lotus).
   Each new general gets stats sampled from mid-table characters (ranks 30–150).
 - **Gao Qiu:** sets his byte 4 to 76 (classic), 95 (stronger) or 55 (weaker). It's his only

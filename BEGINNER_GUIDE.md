@@ -25,11 +25,10 @@ A ready-made shuffled ROM (seed 1101) is in your Google Drive Mesen folder as
 ### If the shuffle feels too disorienting
 
 Add `--gentle` to keep every hero close to their original stats (a few points moved around,
-same total), so the hero list stays in its usual strongest-first order. Add `--new-generals 0`
-too if you want no new names:
+same total), so the hero list stays in its usual strongest-first order:
 
 ```
-python bkoc_shuffle.py "Bandit Kings of Ancient China (U).nes" familiar.nes --seed 42 --gentle --new-generals 0
+python bkoc_shuffle.py "Bandit Kings of Ancient China (U).nes" familiar.nes --seed 42 --gentle
 ```
 
 ## If something goes wrong

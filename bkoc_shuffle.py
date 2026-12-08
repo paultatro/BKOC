@@ -23,7 +23,9 @@ def main():
                         "heroes stay recognizable and the hero list keeps its strongest-first order")
     p.add_argument("--tier-size", type=int, default=16,
                    help="characters per power tier for the stat shuffle (default 16)")
-    p.add_argument("--new-generals", type=int, default=8, help="new generals to add (0-20, default 8)")
+    p.add_argument("--new-generals", type=int, default=0,
+                   help="new generals to add (0-20, default 0). They replace weak minor heroes; "
+                        "known 108 Stars are protected, but the list may be incomplete")
     p.add_argument("--gaoqiu", choices=["classic", "stronger", "weaker"], default="classic",
                    help="Gao Qiu's power preset (experimental, default classic)")
     a = p.parse_args()

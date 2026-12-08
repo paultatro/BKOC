@@ -9,8 +9,26 @@ from .tables import Rom, GAO_QIU, LAST_SLOT, STAT_LIMITS
 PINNED = {1}
 SHUFFLABLE = [i for i in range(GAO_QIU + 1, LAST_SLOT) if i not in PINNED]
 
-# Slots whose portrait would contradict a new, unrelated general.
-KEEP_IDENTITY = {"Golden Lotus"}
+# Never replaced by a new general: named story figures, plus every hero whose nickname matches
+# one of the 108 Stars of the novel. The ROM has no reliable Star marker (byte 1 is NOT one:
+# Little Li Guang, God of War and others have its high bit set), so this list is matched by
+# hand from the nicknames and may be incomplete. That is why new generals are off by default.
+LIKELY_STARS = {
+    "Little Li Guang", "God of War", "Beautiful Beard", "Double Clubs", "Red Maned Demon",
+    "Like Ren Gui", "Rival Ren Gui", "Winged Tiger", "Mountain Tiger", "Sick Guan Suo",
+    "Golden Eyed Cub", "Flea on a Drum", "Yellow Hair Dog", "Nine Tailed", "Iron Fan",
+    "Single Blossom", "Blue Eye Tiger", "Laughing Tiger", "Iron Armed", "Tigress", "Gardener",
+    "Lesser Wei Chi", "Faceless", "Cloud Guardian", "Spot Neck Tiger", "Arrow Tiger",
+    "Spotted Snake", "Tiger Fighter", "Iron Whistle", "Iron Faced", "Magic Scribe", "Jade Armor",
+    "Purple Bearded", "God of Accounts", "Magic Physician", "Heaven Thunder", "Mighty Ape",
+    "Hued Leopard", "Death Defier", "Eagle in Clouds", "Jade Banner", "Tyrant King",
+    "Magic Flautist", "Eight Armed Lo", "Heaven Flyer", "Demon Lord", "Little Judge",
+    "She-devil", "Jade Amazon", "Unstoppable",
+    # Possible Stars (Daylight Rat Bai Sheng, Fair-faced Zheng Tianshou, Brocade Tiger
+    # Yan Shun, Road God Yu Baosi): protected to be safe.
+    "Carefree Rat", "Handsome Rogue", "Gold Eye Tiger", "Tall as a Tree",
+}
+KEEP_IDENTITY = {"Golden Lotus"} | LIKELY_STARS
 
 NEW_GENERAL_NAMES = [
     "Salt Smuggler", "Iron Lantern", "River Ghost", "Bronze Gong", "Night Owl",
@@ -60,7 +78,11 @@ def nudge_stats(rom: Rom, rng: random.Random, spread: int = 6):
 
 
 def new_general_slots(rom: Rom, n: int):
-    """The n weakest non-story slots: non-star ID space (byte 1 high bit), unique nickname."""
+    """The n weakest slots that aren't protected story figures or likely Stars.
+
+    Byte 1's high bit is kept as an extra filter (it leaves out the core cast), but it does
+    not mark the 108 Stars; KEEP_IDENTITY does the protecting.
+    """
     eligible = [i for i in SHUFFLABLE
                 if rom.id_bytes(i)[1] & 0x80
                 and rom.name(i) not in KEEP_IDENTITY

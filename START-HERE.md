@@ -4,7 +4,7 @@ Two mods for *Bandit Kings of Ancient China* (NES) that work together in Mesen:
 
 | Part | What it is | Changes the ROM? | Works today? |
 |---|---|---|---|
-| **Shuffle Edition** (`bkoc_shuffle.py`, `bkoc/`) | Builds a new ROM with nickname fixes, shuffled character stats and new generals | Yes, makes a new copy | Yes |
+| **Shuffle Edition** (`bkoc_shuffle.py`, `bkoc/`) | Builds a new ROM with nickname fixes, shuffled character stats and optional new generals | Yes, makes a new copy | Yes |
 | **Campaign Director** (`reborn/`) | A Lua overlay with policies, warned crises, recovery months and a chronicle | No | Demo yes; live mode needs RAM calibration |
 
 They're independent. You can play a shuffled ROM, run the director on top of it, or both.

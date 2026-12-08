@@ -18,7 +18,7 @@ New to this? Read [BEGINNER_GUIDE.md](BEGINNER_GUIDE.md).
 | Stat shuffle | on | Swaps whole stat blocks between characters of similar power (tiers of 16) |
 | Gentle stats | `--gentle` | Each hero keeps their own stats, with up to 6 points moved between them (their total stays the same). Heroes stay recognizable and the strongest-first order holds |
 | Chaos stat shuffle | `--chaos` | Swaps stat blocks across everyone, so any character can be a powerhouse |
-| New generals | 8 | Replaces the weakest non-story filler characters with new named generals that have mid-level stats |
+| New generals | off (`--new-generals N`) | Replaces the N weakest minor characters with new named generals that have mid-level stats. Known 108 Stars are protected, but the ROM has no Star marker, so the list may miss some |
 | Gao Qiu power | `classic` | `--gaoqiu stronger` / `weaker` (experimental: the effect hasn't been confirmed in-game) |
 
 Never touched: the map, province connections, story text, ID/flag bytes, Gao Qiu's and Lan's
@@ -32,8 +32,8 @@ Requires Python 3.8+ (standard library only) and the canonical ROM
 ```bash
 python3 bkoc_shuffle.py "Bandit Kings of Ancient China (U).nes" my_game.nes --seed 1101
 python3 bkoc_shuffle.py rom.nes chaos.nes --chaos --new-generals 20 --gaoqiu stronger
-python3 bkoc_shuffle.py rom.nes familiar.nes --seed 1101 --gentle --new-generals 0
-python3 bkoc_shuffle.py rom.nes fixes_only.nes --no-stats --new-generals 0
+python3 bkoc_shuffle.py rom.nes familiar.nes --seed 1101 --gentle
+python3 bkoc_shuffle.py rom.nes fixes_only.nes --no-stats
 ```
 
 Each build also writes `<output>.spoiler.txt`, which lists every change. The same seed and

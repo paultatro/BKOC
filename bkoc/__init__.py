@@ -9,7 +9,7 @@ def stats_mode(stats, chaos, gentle):
     return f"gentle+-{gentle}" if gentle else ("chaos" if chaos else "tiers")
 
 
-def build(rom: Rom, seed: int, stats=True, chaos=False, tier_size=16, new_generals=8,
+def build(rom: Rom, seed: int, stats=True, chaos=False, tier_size=16, new_generals=0,
           gaoqiu="classic", gentle=0):
     """Apply fixes and shuffles in a fixed order; returns the spoiler log lines."""
     import random
@@ -27,6 +27,9 @@ def build(rom: Rom, seed: int, stats=True, chaos=False, tier_size=16, new_genera
     set_gao_qiu(rom, gaoqiu)
 
     log += ["", "== New generals =="]
+    if added:
+        log.append("Note: the ROM has no 108 Stars marker. Known Stars are protected, but check "
+                   "this list if you want none replaced.")
     log += [f"slot {s:3d}: {new!r} (replaces {old!r})" for s, old, new in added] or ["none"]
     log += ["", "== Character changes (stats are bytes 4-7 of each slot) =="]
     for i in range(256):
